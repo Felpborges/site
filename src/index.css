@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply antialiased overflow-x-hidden;
+    background-color: #07080A;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Padrão de grid sutil no fundo - igual ao iarevolution */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Gradiente de texto */
+.text-gradient {
+  background: linear-gradient(135deg, #818cf8 0%, #6366f1 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+/* Hero photo mask - foto com bordas que somem para o fundo */
+.hero-photo-mask {
+  -webkit-mask-image: linear-gradient(to left,
+      rgba(0, 0, 0, 1) 40%,
+      rgba(0, 0, 0, 0.8) 65%,
+      rgba(0, 0, 0, 0) 88%);
+  mask-image: linear-gradient(to left,
+      rgba(0, 0, 0, 1) 40%,
+      rgba(0, 0, 0, 0.8) 65%,
+      rgba(0, 0, 0, 0) 88%);
+}
+
+/* Features photo mask - foto à esquerda */
+.left-photo-mask {
+  -webkit-mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 1) 30%,
+      rgba(0, 0, 0, 0.7) 60%,
+      rgba(0, 0, 0, 0) 85%);
+  mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 1) 30%,
+      rgba(0, 0, 0, 0.7) 60%,
+      rgba(0, 0, 0, 0) 85%);
+}
+
+/* Bottom fade para todas as fotos */
+.photo-bottom-fade {
+  -webkit-mask-composite: destination-in;
+  mask-composite: intersect;
+}
+
+/* Glow roxo atrás das fotos */
+.purple-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
